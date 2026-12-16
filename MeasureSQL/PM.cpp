@@ -150,6 +150,46 @@ PNForm->Show();
 //---------------------------------------------------------------------------
 
 
+//---------------------------------------------------------------------------
+//Ѕезопасное чтение числового значени€ пол€.
+//ѕри некорректных данных в поле (пусто, "nan", текст вместо числа,
+//неверный разделитель) возвращаем 0 и продолжаем выполнение перемера.
+double PM_SafeAsFloat(TField *Fld)
+{
+   if (Fld==NULL){
+      return 0.0;
+   }
+   try {
+      return Fld->AsFloat;
+   }
+   catch (...){
+   }
+   AnsiString S=Fld->Text;
+   S=S.Trim();
+   if (S.IsEmpty()){
+      return 0.0;
+   }
+   try {
+      return StrToFloat(S);
+   }
+   catch (...){
+   }
+   try {
+      AnsiString S2=StringReplace(S,".",",",TReplaceFlags()<<rfReplaceAll);
+      return StrToFloat(S2);
+   }
+   catch (...){
+   }
+   try {
+      AnsiString S3=StringReplace(S,",",".",TReplaceFlags()<<rfReplaceAll);
+      return StrToFloat(S3);
+   }
+   catch (...){
+   }
+   return 0.0;
+}
+//---------------------------------------------------------------------------
+
 void __fastcall TPMForm::btnRecClick(TObject *Sender)
 {
 SYSTEMTIME st;
@@ -161,7 +201,7 @@ DataModule2->Protokol_Measure_ID->Active=true;
                      DataModule2->Protokol_Measure_ID->Append();
                      DataModule2->Protokol_Measure_ID->FieldByName("MSK")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Measure_ID->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Measure_ID->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Measure_ID->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Measure_ID->Post();
                      DataModule2->Protokol_Measure_ID->Last();
                      AnsiString Measure_Protokol_ID=DataModule2->Protokol_Measure_ID->FieldByName("Measure_protokol_ID")->AsString;
@@ -263,7 +303,7 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                     DataModule2->psiData2->FieldByName("A2")->AsString=DataModule2->psiData->FieldByName("A2")->AsString;
                     DataModule2->psiData2->FieldByName("A3")->AsString=DataModule2->psiData->FieldByName("A3")->AsString;
                     DataModule2->psiData2->FieldByName("A4")->AsString=DataModule2->psiData->FieldByName("A4")->AsString;
-                    DataModule2->psiData2->FieldByName("Fn")->AsFloat=DataModule2->psiData->FieldByName("Fn")->AsFloat;
+                    DataModule2->psiData2->FieldByName("Fn")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fn"));
                     DataModule2->psiData2->FieldByName("Measure_ID")->AsString=Measure_ID;
                     DataModule2->psiData2->FieldByName("PrintSelect")->AsString=DataModule2->psiData->FieldByName("PrintSelect")->AsString;
 
@@ -326,99 +366,99 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                    if (kk-50==0){
                       hhh=0;
                    }
-                   temp=DataModule2->psiData->FieldByName("FL_Num")->AsFloat+(DataModule2->psiData->FieldByName("FL_Num")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FL_Num"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FL_Num"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("FL_Num")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
-                   temp=DataModule2->psiData->FieldByName("F")->AsFloat+(DataModule2->psiData->FieldByName("F")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("F")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
-                   temp=DataModule2->psiData->FieldByName("Ftgk")->AsFloat+(DataModule2->psiData->FieldByName("Ftgk")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Ftgk")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
-                   temp=DataModule2->psiData->FieldByName("Rtgk")->AsFloat+(DataModule2->psiData->FieldByName("Rtgk")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Rtgk")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/10000;
 
-                   temp=DataModule2->psiData->FieldByName("Tmax")->AsFloat+(DataModule2->psiData->FieldByName("Tmax")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Tmax")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/10000;
-                   temp=DataModule2->psiData->FieldByName("Tmin")->AsFloat+(DataModule2->psiData->FieldByName("Tmin")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Tmin")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/10000;
-                   temp=DataModule2->psiData->FieldByName("TurnOver")->AsFloat+(DataModule2->psiData->FieldByName("TurnOver")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("TurnOver")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
-                   temp=DataModule2->psiData->FieldByName("Slope")->AsFloat+(DataModule2->psiData->FieldByName("Slope")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Slope")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
 
-                   /*temp=DataModule2->psiData->FieldByName("Mono")->AsFloat+(DataModule2->psiData->FieldByName("Mono")->AsFloat*rr*hhh);
+                   /*temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Mono")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
                     */
-                   temp=DataModule2->psiData->FieldByName("RCRB")->AsFloat+(DataModule2->psiData->FieldByName("RCRB")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RCRB"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RCRB"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("RCRB")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
 
-                   temp=DataModule2->psiData->FieldByName("R1R2")->AsFloat+(DataModule2->psiData->FieldByName("R1R2")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("R1R2")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
 
 
-                   temp=DataModule2->psiData->FieldByName("Rsp1")->AsFloat+(DataModule2->psiData->FieldByName("Rsp1")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rsp1"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rsp1"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Rsp1")->AsFloat=temp;
                    DataModule2->psiData2->FieldByName("Spur")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
 
-                   temp=DataModule2->psiData->FieldByName("Rsp2")->AsFloat+(DataModule2->psiData->FieldByName("Rsp2")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rsp2"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rsp2"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Rsp2")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
 
-                   temp=DataModule2->psiData->FieldByName("Rsp3")->AsFloat+(DataModule2->psiData->FieldByName("Rsp3")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rsp3"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rsp3"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Rsp3")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/20000;
 
-                   temp=DataModule2->psiData->FieldByName("FSpur1")->AsFloat+(DataModule2->psiData->FieldByName("FSpur1")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FSpur1"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FSpur1"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("FSpur1")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/20000;
 
-                   temp=DataModule2->psiData->FieldByName("FSpur2")->AsFloat+(DataModule2->psiData->FieldByName("FSpur2")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FSpur2"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FSpur2"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("FSpur2")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/20000;
 
-                   temp=DataModule2->psiData->FieldByName("FSpur3")->AsFloat+(DataModule2->psiData->FieldByName("FSpur3")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FSpur3"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FSpur3"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("FSpur3")->AsFloat=temp;
                    randomize();
                    kk=random(100);
@@ -426,30 +466,30 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
 
 
 
-                   temp=DataModule2->psiData->FieldByName("C1_2C0")->AsFloat+(DataModule2->psiData->FieldByName("C1_2C0")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("C1_2C0")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
 
-                   temp=DataModule2->psiData->FieldByName("Shum")->AsFloat+(DataModule2->psiData->FieldByName("Shum")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("Shum")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/30000;
-                   temp=DataModule2->psiData->FieldByName("RR1")->AsFloat+(DataModule2->psiData->FieldByName("RR1")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("RR1")->AsFloat=temp;
                    randomize();
                    kk=random(100);
                    rr=kk/5000;
-                   temp=DataModule2->psiData->FieldByName("C0_C1")->AsFloat+(DataModule2->psiData->FieldByName("C0_C1")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("C0_C1")->AsFloat=temp;
                    randomize();
                   kk=random(100);
                    rr=kk/30000;
-                   temp=DataModule2->psiData->FieldByName("RR4")->AsFloat+(DataModule2->psiData->FieldByName("RR4")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("RR4")->AsFloat=temp;
-                   temp=DataModule2->psiData->FieldByName("RR5")->AsFloat+(DataModule2->psiData->FieldByName("RR5")->AsFloat*rr*hhh);
+                   temp=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))+(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))*rr*hhh);
                    DataModule2->psiData2->FieldByName("RR5")->AsFloat=temp;
                    //ѕолучаем наименование типа резонатора
                    DataModule2->SqlSpecTemp->Active=false;
@@ -485,7 +525,7 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                       //≈сли перемер на резонаторы типа – 526 то темепратуры добавл€ем только кратные 10
                         if (Type)
                         {
-                                 int iNumber = static_cast<int>(floor(DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat));
+                                 int iNumber = static_cast<int>(floor(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp"))));
                                  if (iNumber % 10 == 0)
                                         {
                                           app = true;
@@ -494,7 +534,7 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                                                   app = false;
                                          }
 
-                                 if (DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat == 25 || DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat == 85)
+                                 if (PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp")) == 25 || PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp")) == 85)
                                  {
                                   app = true;
                                   }
@@ -522,34 +562,34 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                            randomize();
                            kk=random(100);
                            rr=kk/5000;
-                           while (fabs(DataModule2->psiDataTemp->FieldByName("F")->AsFloat*rr)>0.58 ){
+                           while (fabs(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("F"))*rr)>0.58 ){
                             rr=rr/2;
                            }
-                           temp=DataModule2->psiDataTemp->FieldByName("F")->AsFloat+(DataModule2->psiDataTemp->FieldByName("F")->AsFloat*rr*hhh);
-                           if (DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat==DataModule2->SqlSpec->FieldByName("Tnastr")->AsFloat){
-                            temp=DataModule2->psiData2->FieldByName("Fn")->AsFloat;
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("F"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("F"))*rr*hhh);
+                           if (PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp"))==PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tnastr"))){
+                            temp=PM_SafeAsFloat(DataModule2->psiData2->FieldByName("Fn"));
                            }
                            DataModule2->psiDataTemp2->FieldByName("F")->AsFloat=temp;
                            randomize();
                            kk=random(100);
                    rr=kk/5000;
 
-                           temp=DataModule2->psiDataTemp->FieldByName("R")->AsFloat+(DataModule2->psiDataTemp->FieldByName("R")->AsFloat*rr*hhh);
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("R"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("R"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("R")->AsFloat=temp;
                             randomize();
                            kk=random(100);
                    rr=kk/5000;
                             if (DataModule2->psiDataTemp->FieldByName("Rb")->AsString!=""){
-                           temp=DataModule2->psiDataTemp->FieldByName("Rb")->AsFloat+(DataModule2->psiDataTemp->FieldByName("Rb")->AsFloat*rr*hhh);
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Rb"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Rb"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("Rb")->AsFloat=temp;
                             randomize();
                            kk=random(100);
                            }
                    rr=kk/5000;
                            if  (DataModule2->psiDataTemp->FieldByName("FL")->AsString!="nan"){
-                                temp=DataModule2->psiDataTemp->FieldByName("FL")->AsFloat+(DataModule2->psiDataTemp->FieldByName("FL")->AsFloat*rr*hhh);
-                                   if (DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat==DataModule2->SqlSpec->FieldByName("Tnastr")->AsFloat){
-                                            temp=DataModule2->psiData2->FieldByName("Fn")->AsFloat;
+                                temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("FL"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("FL"))*rr*hhh);
+                                   if (PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp"))==PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tnastr"))){
+                                            temp=PM_SafeAsFloat(DataModule2->psiData2->FieldByName("Fn"));
                                        }
                            }
                            else {
@@ -562,30 +602,30 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                           kk=random(100);
                    rr=kk/5000;
                            if (DataModule2->psiDataTemp->FieldByName("Mono")->AsString!=""){
-                           if (DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat>=DataModule2->SqlSpec->FieldByName("TmBegin")->AsFloat & DataModule2->psiDataTemp->FieldByName("Temp")->AsFloat<=DataModule2->SqlSpec->FieldByName("TmEnd")->AsFloat){
-                           temp=DataModule2->psiDataTemp->FieldByName("Mono")->AsFloat+(DataModule2->psiDataTemp->FieldByName("Mono")->AsFloat*rr*hhh);
+                           if (PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp"))>=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("TmBegin")) & PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp"))<=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("TmEnd"))){
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Mono"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Mono"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("Mono")->AsFloat=temp;
                            }
                            }
                            randomize();
                          kk=random(100);
                    rr=kk/5000;
-                           temp=DataModule2->psiDataTemp->FieldByName("C0")->AsFloat+(DataModule2->psiDataTemp->FieldByName("C0")->AsFloat*rr*hhh);
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("C0"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("C0"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("C0")->AsFloat=temp;
                            randomize();
                          kk=random(100);
                    rr=kk/5000;
-                           temp=DataModule2->psiDataTemp->FieldByName("Cq")->AsFloat+(DataModule2->psiDataTemp->FieldByName("Cq")->AsFloat*rr*hhh);
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Cq"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Cq"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("Cq")->AsFloat=temp;
                            randomize();
                            kk=random(100);
                    rr=kk/5000;
-                           temp=DataModule2->psiDataTemp->FieldByName("Q")->AsFloat+(DataModule2->psiDataTemp->FieldByName("Q")->AsFloat*rr*hhh);
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Q"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Q"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("Q")->AsFloat=temp;
                            randomize();
                            kk=random(100);
                    rr=kk/5000;
-                           temp=DataModule2->psiDataTemp->FieldByName("L")->AsFloat+(DataModule2->psiDataTemp->FieldByName("L")->AsFloat*rr*hhh);
+                           temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("L"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("L"))*rr*hhh);
                            DataModule2->psiDataTemp2->FieldByName("L")->AsFloat=temp;
                            DataModule2->psiDataTemp2->Post();
 
@@ -606,27 +646,27 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                             double nom;
                             for (int u=0; u<DataModule2->psiDataTemp2->RecordCount;u++){
                             Mono=0;
-                             if (DataModule2->SqlSpec->FieldByName("Tnastr")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                             if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tnastr"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
                                    if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="по замеру"){
                                         if (DataModule2->SqlSpec->FieldByName("LoadType")->AsString=="Series" || DataModule2->SqlSpec->FieldByName("LoadType")->AsString=="Saunders(FR)"){
-                                            nom=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat;
+                                            nom=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"));
 
                                           }
                                           else {
-                                              nom=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat;
+                                              nom=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"));
 
                                           }
                                      }
                                  if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="Fs(Fr)"){
-                                    nom=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat;
+                                    nom=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"));
 
                                  }
                                   else if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="FL"){
-                                     nom=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat;
+                                     nom=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"));
 
                                  }
                                   else if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="FL0"){
-                                      nom=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat;
+                                      nom=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"));
 
                                  }
                                  break;
@@ -636,56 +676,56 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                             DataModule2->psiDataTemp2->First();
                              if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="по замеру"){
                                         if (DataModule2->SqlSpec->FieldByName("LoadType")->AsString=="Series" || DataModule2->SqlSpec->FieldByName("LoadType")->AsString=="Saunders(FR)"){
-                                            FFmax=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat-nom;
-                                            FFmin=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat-nom;
+                                            FFmax=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"))-nom;
+                                            FFmin=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"))-nom;
                                           }
                                           else {
-                                              FFmax=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
-                                            FFmin=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
+                                              FFmax=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
+                                            FFmin=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
                                           }
                                      }
                                  if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="Fs(Fr)"){
-                                    FFmax=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat-nom;
-                                            FFmin=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat-nom;
+                                    FFmax=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"))-nom;
+                                            FFmin=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"))-nom;
                                  }
                                   else if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="FL"){
-                                      FFmax=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
-                                      FFmin=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
+                                      FFmax=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
+                                      FFmin=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
                                  }
                                   else if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="FL0"){
-                                      FFmax=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
-                                      FFmin=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
+                                      FFmax=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
+                                      FFmin=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
                                  }
                           for (int y=0; y<DataModule2->psiDataTemp2->RecordCount;y++){
 
                                     if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="по замеру"){
                                         if (DataModule2->SqlSpec->FieldByName("LoadType")->AsString=="Series" || DataModule2->SqlSpec->FieldByName("LoadType")->AsString=="Saunders(FR)"){
-                                            FF=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat-nom;
+                                            FF=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"))-nom;
 
                                           }
                                           else {
-                                              FF=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
+                                              FF=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
 
                                           }
                                      }
                                  if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="Fs(Fr)"){
-                                    FF=DataModule2->psiDataTemp2->FieldByName("F")->AsFloat-nom;
+                                    FF=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("F"))-nom;
 
                                  }
                                  else if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="FL"){
-                                      FF=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
+                                      FF=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
 
                                  }
                                  else if (DataModule2->SqlSpec->FieldByName("TCHType")->AsString=="FL0") {
-                                    FF=DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat-nom;
+                                    FF=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("FL"))-nom;
                                  }
-                                 Rx=DataModule2->psiDataTemp2->FieldByName("R")->AsFloat;
-                                if (DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat>=DataModule2->SqlSpec->FieldByName("TmBegin")->AsFloat & DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat<=DataModule2->SqlSpec->FieldByName("TmEnd")->AsFloat){
+                                 Rx=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("R"));
+                                if (PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))>=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("TmBegin")) & PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))<=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("TmEnd"))){
                                   if (DataModule2->psiDataTemp2->FieldByName("Mono")->AsString!=""){
 
-                                 if (fabs(DataModule2->psiDataTemp2->FieldByName("Mono")->AsFloat)>Mono){
+                                 if (fabs(PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Mono")))>Mono){
                                    if (y>0){
-                                     Mono=fabs(DataModule2->psiDataTemp2->FieldByName("Mono")->AsFloat);
+                                     Mono=fabs(PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Mono")));
                                      }
                                  }
                                  
@@ -698,8 +738,8 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                                  }
                                  double RcRb;
                                   if (DataModule2->psiDataTemp2->FieldByName("Rb")->AsString!=""){
-                                        if (DataModule2->psiDataTemp2->FieldByName("Rb")->AsFloat>0){
-                                               RcRb =DataModule2->psiDataTemp2->FieldByName("R")->AsFloat/DataModule2->psiDataTemp2->FieldByName("Rb")->AsFloat;
+                                        if (PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Rb"))>0){
+                                               RcRb =PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("R"))/PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Rb"));
                                           }
                                           else {
                                                  RcRb=0;
@@ -723,48 +763,48 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                                 Rmin=Rx;
                                 }
                                
-                              if (DataModule2->SqlSpec->FieldByName("Tpar")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
-                                  DataModule2->psiData2->FieldByName("R")->AsFloat=DataModule2->psiDataTemp2->FieldByName("R")->AsFloat;
-                                  R=DataModule2->psiDataTemp2->FieldByName("R")->AsFloat;
+                              if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tpar"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
+                                  DataModule2->psiData2->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("R"));
+                                  R=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("R"));
                                }
-                              if (DataModule2->SqlSpec->FieldByName("Tc0")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
-                                  if (DataModule2->psiDataTemp2->FieldByName("C0")->AsFloat<0.0001){
-                                  DataModule2->psiData2->FieldByName("C0")->AsFloat=DataModule2->psiDataTemp2->FieldByName("C0")->AsFloat*1E12;
+                              if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tc0"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
+                                  if (PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("C0"))<0.0001){
+                                  DataModule2->psiData2->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("C0"))*1E12;
                                   }
                                   else {
-                                   DataModule2->psiData2->FieldByName("C0")->AsFloat=DataModule2->psiDataTemp2->FieldByName("C0")->AsFloat;
+                                   DataModule2->psiData2->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("C0"));
 
                                   }
                                }
-                               if (DataModule2->SqlSpec->FieldByName("Tq")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                               if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tq"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
 
-                                  DataModule2->psiData2->FieldByName("Q")->AsFloat=DataModule2->psiDataTemp2->FieldByName("Q")->AsFloat;
+                                  DataModule2->psiData2->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Q"));
                                }
-                               if (DataModule2->SqlSpec->FieldByName("Tcq")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
-                               if (DataModule2->psiDataTemp2->FieldByName("Cq")->AsFloat<0.0001){
-                                  DataModule2->psiData2->FieldByName("Cq")->AsFloat=DataModule2->psiDataTemp2->FieldByName("Cq")->AsFloat*1E15;
+                               if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tcq"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
+                               if (PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Cq"))<0.0001){
+                                  DataModule2->psiData2->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Cq"))*1E15;
                                   }
                                   else {
 
-                                  DataModule2->psiData2->FieldByName("Cq")->AsFloat=DataModule2->psiDataTemp2->FieldByName("Cq")->AsFloat;
+                                  DataModule2->psiData2->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Cq"));
                                   }
                                }
-                                if (DataModule2->SqlSpec->FieldByName("Lt")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
-                                  DataModule2->psiData2->FieldByName("L")->AsFloat=DataModule2->psiDataTemp2->FieldByName("L")->AsFloat;
+                                if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Lt"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
+                                  DataModule2->psiData2->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("L"));
                                }
-                                if (DataModule2->SqlSpec->FieldByName("FTxt")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                                if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("FTxt"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
                                   DataModule2->psiData2->FieldByName("FT")->AsFloat=FF;
                                }
-                                if (DataModule2->SqlSpec->FieldByName("Ft1t")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                                if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft1t"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
                                   DataModule2->psiData2->FieldByName("Ft1")->AsFloat=FF;
                                }
-                                 if (DataModule2->SqlSpec->FieldByName("Ft2t")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                                 if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft2t"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
                                   DataModule2->psiData2->FieldByName("Ft2")->AsFloat=FF;
                                }
-                                 if (DataModule2->SqlSpec->FieldByName("Ft3t")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                                 if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft3t"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
                                   DataModule2->psiData2->FieldByName("Ft3")->AsFloat=FF;
                                }
-                                 if (DataModule2->SqlSpec->FieldByName("Ft4t")->AsFloat==DataModule2->psiDataTemp2->FieldByName("Temp")->AsFloat){
+                                 if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft4t"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){
                                   DataModule2->psiData2->FieldByName("Ft4")->AsFloat=FF;
                                }
                              DataModule2->psiDataTemp2->Next();

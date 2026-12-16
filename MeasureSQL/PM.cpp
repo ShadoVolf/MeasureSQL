@@ -151,7 +151,20 @@ PNForm->Show();
 
 
 //---------------------------------------------------------------------------
-//Ѕезопасное чтение числового значени€ пол€.
+//ѕроверка числового результата на NaN и бесконечность.
+//—трока "nan"/"inf" может быть разобрана StrToFloat без ошибки (зависит от
+//версии RTL), а NaN может прийти и напр€мую из Ѕƒ. “акие значени€ замен€ем
+//на 0 и продолжаем выполнение перемера.
+double PM_CheckFloat(double V)
+{
+   //NaN: сравнение V с самим собой ложно только дл€ NaN.
+   if (!(V==V) || V>1.7E308 || V<-1.7E308){
+      return 0.0;
+   }
+   return V;
+}
+//----------------------------------------------------------------------------
+
 //ѕри некорректных данных в поле (пусто, "nan", текст вместо числа,
 //неверный разделитель) возвращаем 0 и продолжаем выполнение перемера.
 double PM_SafeAsFloat(TField *Fld)
@@ -160,7 +173,7 @@ double PM_SafeAsFloat(TField *Fld)
       return 0.0;
    }
    try {
-      return Fld->AsFloat;
+      return PM_CheckFloat(Fld->AsFloat);
    }
    catch (...){
    }
@@ -170,19 +183,19 @@ double PM_SafeAsFloat(TField *Fld)
       return 0.0;
    }
    try {
-      return StrToFloat(S);
+      return PM_CheckFloat(StrToFloat(S));
    }
    catch (...){
    }
    try {
       AnsiString S2=StringReplace(S,".",",",TReplaceFlags()<<rfReplaceAll);
-      return StrToFloat(S2);
+      return PM_CheckFloat(StrToFloat(S2));
    }
    catch (...){
    }
    try {
       AnsiString S3=StringReplace(S,",",".",TReplaceFlags()<<rfReplaceAll);
-      return StrToFloat(S3);
+      return PM_CheckFloat(StrToFloat(S3));
    }
    catch (...){
    }
@@ -586,16 +599,12 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                            kk=random(100);
                            }
                    rr=kk/5000;
-                           if  (DataModule2->psiDataTemp->FieldByName("FL")->AsString!="nan"){
+                           //nan/пустое значение FL замен€етс€ на 0 внутри PM_SafeAsFloat;
+                           //отдельна€ проверка строки "nan" (в любом регистре) больше не нужна.
                                 temp=PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("FL"))+(PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("FL"))*rr*hhh);
                                    if (PM_SafeAsFloat(DataModule2->psiDataTemp->FieldByName("Temp"))==PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tnastr"))){
                                             temp=PM_SafeAsFloat(DataModule2->psiData2->FieldByName("Fn"));
                                        }
-                           }
-                           else {
-                                temp = 0;
-
-                           }
 
                            DataModule2->psiDataTemp2->FieldByName("FL")->AsFloat=temp;
                            randomize();
@@ -637,13 +646,13 @@ for (int i=0; i<DataModule2->psiData->RecordCount; i++){
                             DataModule2->psiDataTemp2->SQL->Add("Select * from psidatatemp where Measure_ID='"+Measure_ID+"' and N='"+DataModule2->psiData->FieldByName("N")->AsString+"' ORDER BY Temp");
                             DataModule2->psiDataTemp2->Active=true;
                             DataModule2->psiDataTemp2->First();
-                            double FF,Rx,FFmax,FFmin,FFptp,FFptp_2,R,Rmax,Rmin,FT,FT1,FT2,FT3,FT4,Mono,RcRbmax;
+                            double FF=0,Rx=0,FFmax=0,FFmin=0,FFptp=0,FFptp_2=0,R=0,Rmax=0,Rmin=0,FT=0,FT1=0,FT2=0,FT3=0,FT4=0,Mono=0,RcRbmax=0;
 
                             Rmax=0;
                             Rmin=10000;
                             Mono=0;
                             RcRbmax=0;
-                            double nom;
+                            double nom=0;
                             for (int u=0; u<DataModule2->psiDataTemp2->RecordCount;u++){
                             Mono=0;
                              if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tnastr"))==PM_SafeAsFloat(DataModule2->psiDataTemp2->FieldByName("Temp"))){

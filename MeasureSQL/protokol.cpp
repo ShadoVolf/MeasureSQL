@@ -2406,14 +2406,14 @@ void __fastcall TProtokolForm::Razbrakovka_bez_ZPExecute(TObject *Sender)
                                      if (DataModule2->SqlSpec->FieldByName("Rsp2max")->AsString!="no"){
 
                                                           if(DataModule2->psiData->FieldByName("Rsp2")->AsFloat>SRmax){
-                                                                if (spur_freq = true){
+                                                                if (spur_freq == true){
                                                                               kl=true;
                                                                  }
                                                             }
                                            }
                                      if (DataModule2->SqlSpec->FieldByName("Rsp2min")->AsString!="no"){
                                                              if(DataModule2->psiData->FieldByName("Rsp2")->AsFloat<SRmin){
-                                                                    if (spur_freq = true){
+                                                                    if (spur_freq == true){
                                                                               kl=true;
                                                                  }
                                                                 }

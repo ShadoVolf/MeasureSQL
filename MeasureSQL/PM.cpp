@@ -887,7 +887,7 @@ WD=WindowsDirectory;
                      DataModule2->Protokol_Measure_ID->Append();
                      DataModule2->Protokol_Measure_ID->FieldByName("MSK")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Measure_ID->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Measure_ID->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Measure_ID->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Measure_ID->Post();
                      DataModule2->Protokol_Measure_ID->Last();
                      AnsiString Measure_Protokol_ID=DataModule2->Protokol_Measure_ID->FieldByName("Measure_protokol_ID")->AsString;
@@ -921,188 +921,188 @@ WD=WindowsDirectory;
        S1=S1+"ORDER BY Temp";
 //***************************************************************************************************************
     if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
-             Fmax=DataModule2->SqlSpec->FieldByName("Fmax")->AsFloat;
+             Fmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fmax"));
           }
           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-               Fmin=DataModule2->SqlSpec->FieldByName("Fmin")->AsFloat;
+               Fmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fmin"));
              }
-           if (DataModule2->SqlSpec->FieldByName("FnastrHZ")->AsFloat>0){
-               FnastrHz=DataModule2->SqlSpec->FieldByName("FnastrHz")->AsFloat;
+           if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("FnastrHZ"))>0){
+               FnastrHz=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("FnastrHz"));
              }
 
            if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-               Rmax=DataModule2->SqlSpec->FieldByName("Rmax")->AsFloat;
+               Rmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rmax"));
              }
              if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                    Rmin=DataModule2->SqlSpec->FieldByName("Rmin")->AsFloat;
+                    Rmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rmin"));
                     }
             if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                  Qmax=DataModule2->SqlSpec->FieldByName("Qmax")->AsFloat;
+                  Qmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Qmax"));
                }
         if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-             Qmin=DataModule2->SqlSpec->FieldByName("Qmin")->AsFloat;
+             Qmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Qmin"));
              }
           if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-              RRmax=DataModule2->SqlSpec->FieldByName("RRmax")->AsFloat;
+              RRmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RRmax"));
              }
            if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-               RRmin=DataModule2->SqlSpec->FieldByName("RRmin")->AsFloat;
+               RRmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RRmin"));
               }
            if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-              Rmaxmax=DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsFloat;
+              Rmaxmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rmaxmax"));
              }
            if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-               Rmaxmin=DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsFloat;
+               Rmaxmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rmaxmin"));
               }
               if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                   C0max=DataModule2->SqlSpec->FieldByName("C0max")->AsFloat;
+                   C0max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("C0max"));
                   }
                if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                      C0min=DataModule2->SqlSpec->FieldByName("C0min")->AsFloat;
+                      C0min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("C0min"));
                      }
               if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                  Cqmax=DataModule2->SqlSpec->FieldByName("Cqmax")->AsFloat;
+                  Cqmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Cqmax"));
                  }
                if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                   Cqmin=DataModule2->SqlSpec->FieldByName("Cqmin")->AsFloat;
+                   Cqmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Cqmin"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                  FTmax=DataModule2->SqlSpec->FieldByName("FTmax")->AsFloat;
+                  FTmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("FTmax"));
                  }
                if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                   FTmin=DataModule2->SqlSpec->FieldByName("FTmin")->AsFloat;
+                   FTmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("FTmin"));
                    }
 
                 if (DataModule2->SqlSpec->FieldByName("Rsp2max")->AsString!="no"){
-                  SRmax=DataModule2->SqlSpec->FieldByName("Rsp2max")->AsFloat;
+                  SRmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rsp2max"));
                  }
                if (DataModule2->SqlSpec->FieldByName("Rsp2min")->AsString!="no"){
-                   SRmin=DataModule2->SqlSpec->FieldByName("Rsp2min")->AsFloat;
+                   SRmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rsp2min"));
                    }
 
                   if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                  Fmaxmax=DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsFloat;
+                  Fmaxmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fmaxmax"));
                  }
                if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                   Fminmin=DataModule2->SqlSpec->FieldByName("Fminmin")->AsFloat;
+                   Fminmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fminmin"));
                    }
                   if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                  Smax=DataModule2->SqlSpec->FieldByName("Smax")->AsFloat;
+                  Smax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Smax"));
                  }
                if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                   Smin=DataModule2->SqlSpec->FieldByName("Smin")->AsFloat;
+                   Smin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Smin"));
                    }
                   if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                  Mmax=DataModule2->SqlSpec->FieldByName("Mmax")->AsFloat;
+                  Mmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Mmax"));
                  }
                if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                   Mmin=DataModule2->SqlSpec->FieldByName("Mmin")->AsFloat;
+                   Mmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Mmin"));
                    }
                  if (DataModule2->SqlSpec->FieldByName("ShMax")->AsString!="no"){
-                  ShMax=DataModule2->SqlSpec->FieldByName("ShMax")->AsFloat;
+                  ShMax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("ShMax"));
                  }
                if (DataModule2->SqlSpec->FieldByName("ShMin")->AsString!="no"){
-                   ShMin=DataModule2->SqlSpec->FieldByName("ShMin")->AsFloat;
+                   ShMin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("ShMin"));
                    }
                  if (DataModule2->SqlSpec->FieldByName("RR1max")->AsString!="no"){
-                  RR1max=DataModule2->SqlSpec->FieldByName("RR1max")->AsFloat;
+                  RR1max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR1max"));
                  }
                if (DataModule2->SqlSpec->FieldByName("RR1min")->AsString!="no"){
-                   RR1min=DataModule2->SqlSpec->FieldByName("RR1min")->AsFloat;
+                   RR1min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR1min"));
                    }
 
                if (DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsString!="no"){
-                   Rc_Rbmax=DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsFloat;
+                   Rc_Rbmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Rc_Rbmax"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("Tminmax")->AsString!="no"){
-                   Tminmax=DataModule2->SqlSpec->FieldByName("Tminmax")->AsFloat;
+                   Tminmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tminmax"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("Tminmin")->AsString!="no"){
-                   Tminmin=DataModule2->SqlSpec->FieldByName("Tminmin")->AsFloat;
+                   Tminmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tminmin"));
                    }
                  if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                   Tmaxmax=DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsFloat;
+                   Tmaxmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tmaxmax"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                   Tmaxmin=DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsFloat;
+                   Tmaxmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Tmaxmin"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                   Fptpmax=DataModule2->SqlSpec->FieldByName("Fptpmax")->AsFloat;
+                   Fptpmax=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fptpmax"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                   Fptpmin=DataModule2->SqlSpec->FieldByName("Fptpmin")->AsFloat;
+                   Fptpmin=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fptpmin"));
                    }
                     if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                   Fptp2max=DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsFloat;
+                   Fptp2max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fptp_2max"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                   Fptp2min=DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsFloat;
+                   Fptp2min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Fptp_2min"));
                    }
                  if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                   C0_C1max=DataModule2->SqlSpec->FieldByName("C0_C1max")->AsFloat;
+                   C0_C1max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("C0_C1max"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                   C0_C1min=DataModule2->SqlSpec->FieldByName("C0_C1min")->AsFloat;
+                   C0_C1min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("C0_C1min"));
                    }
                   if (DataModule2->SqlSpec->FieldByName("RR2max")->AsString!="no"){
-                   RR2max=DataModule2->SqlSpec->FieldByName("RR2max")->AsFloat;
+                   RR2max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR2max"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR2min")->AsString!="no"){
-                   RR2min=DataModule2->SqlSpec->FieldByName("RR2min")->AsFloat;
+                   RR2min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR2min"));
                    }
                   if (DataModule2->SqlSpec->FieldByName("RR3max")->AsString!="no"){
-                   RR3max=DataModule2->SqlSpec->FieldByName("RR3max")->AsFloat;
+                   RR3max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR3max"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR3min")->AsString!="no"){
-                   RR3min=DataModule2->SqlSpec->FieldByName("RR3min")->AsFloat;
+                   RR3min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR3min"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("RR4max")->AsString!="no"){
-                   RR4max=DataModule2->SqlSpec->FieldByName("RR4max")->AsFloat;
+                   RR4max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR4max"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR4min")->AsString!="no"){
-                   RR4min=DataModule2->SqlSpec->FieldByName("RR4min")->AsFloat;
+                   RR4min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR4min"));
                    }
                   if (DataModule2->SqlSpec->FieldByName("RR5max")->AsString!="no"){
-                   RR5max=DataModule2->SqlSpec->FieldByName("RR5max")->AsFloat;
+                   RR5max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR5max"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR5min")->AsString!="no"){
-                   RR5min=DataModule2->SqlSpec->FieldByName("RR5min")->AsFloat;
+                   RR5min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("RR5min"));
                    }
                 if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                   Ft1min=DataModule2->SqlSpec->FieldByName("Ft1min")->AsFloat;
+                   Ft1min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft1min"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                   Ft1max=DataModule2->SqlSpec->FieldByName("Ft1max")->AsFloat;
+                   Ft1max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft1max"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                   Ft2min=DataModule2->SqlSpec->FieldByName("Ft2min")->AsFloat;
+                   Ft2min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft2min"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                   Ft2max=DataModule2->SqlSpec->FieldByName("Ft2max")->AsFloat;
+                   Ft2max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("Ft2max"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("old1max")->AsString!="no"){
-                   old1max=DataModule2->SqlSpec->FieldByName("old1max")->AsFloat;
+                   old1max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("old1max"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("old1min")->AsString!="no"){
-                   old1min=DataModule2->SqlSpec->FieldByName("old1min")->AsFloat;
+                   old1min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("old1min"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("old2max")->AsString!="no"){
-                   old2max=DataModule2->SqlSpec->FieldByName("old2max")->AsFloat;
+                   old2max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("old2max"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("old2min")->AsString!="no"){
-                   old2min=DataModule2->SqlSpec->FieldByName("old2min")->AsFloat;
+                   old2min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("old2min"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("old3max")->AsString!="no"){
-                   old3max=DataModule2->SqlSpec->FieldByName("old3max")->AsFloat;
+                   old3max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("old3max"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("old3min")->AsString!="no"){
-                   old3min=DataModule2->SqlSpec->FieldByName("old3min")->AsFloat;
+                   old3min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("old3min"));
                    }
                      if (DataModule2->SqlSpec->FieldByName("C1_2C0max")->AsString!="no"){
-                   C1_2C0max=DataModule2->SqlSpec->FieldByName("C1_2C0max")->AsFloat;
+                   C1_2C0max=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("C1_2C0max"));
                    }
                    if (DataModule2->SqlSpec->FieldByName("C1_2C0min")->AsString!="no"){
-                   C1_2C0min=DataModule2->SqlSpec->FieldByName("C1_2C0min")->AsFloat;
+                   C1_2C0min=PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("C1_2C0min"));
                    }
                     DataModule1->DropLianozTable->Execute();
   DataModule1->CreateLianozTable->Execute();
@@ -1139,13 +1139,13 @@ WD=WindowsDirectory;
                   if (DataModule2->SqlSpec->FieldByName("Ftgk")->AsString=="False"){
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax-DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin+DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                        kl=true;
                                   }
                             }
@@ -1153,13 +1153,13 @@ WD=WindowsDirectory;
                      else {
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat>FnastrHz-FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))>FnastrHz-FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat<-FnastrHz+FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))<-FnastrHz+FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                        kl=true;
                                   }
                             }
@@ -1171,13 +1171,13 @@ WD=WindowsDirectory;
                   if (DataModule2->SqlSpec->FieldByName("FtVP")->AsString=="True"){
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax-fabs(Fmax)*DataModule2->SqlSpec->FieldByName("DopuskF_P")->AsFloat/100){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax-fabs(Fmax)*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF_P"))/100){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin+fabs(Fmin)*DataModule2->SqlSpec->FieldByName("DopuskF_P")->AsFloat/100){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin+fabs(Fmin)*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF_P"))/100){
                                        kl=true;
                                   }
                             }
@@ -1185,12 +1185,12 @@ WD=WindowsDirectory;
             if (DataModule2->SqlSpec->FieldByName("R")->AsString=="True" & DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="True"){
                   if (DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="False"){
              if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
@@ -1198,12 +1198,12 @@ WD=WindowsDirectory;
                }
                else if(DataModule2->SqlSpec->FieldByName("Rtgk")->AsString=="True") {
                     if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                   if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                   if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
@@ -1212,92 +1212,92 @@ WD=WindowsDirectory;
                }
            }
                if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat>Smax-DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat<Smin+DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
 
 
               if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<Qmin+Qmin*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmin+Qmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat>Qmax-Qmax*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmax-Qmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                            if(DataModule2->psiData->FieldByName("C0")->AsFloat>C0max-C0max*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                            if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0max-C0max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                 kl=true;
                                }
                    }
 
                   if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                                      if(DataModule2->psiData->FieldByName("C0")->AsFloat<C0min+C0min*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0min+C0min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                              kl=true;
                                          }
                      }
                 if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Cq")->AsFloat>(Cqmax-Cqmax*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>(Cqmax-Cqmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Cq")->AsFloat<(Cqmin+Cqmin*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<(Cqmin+Cqmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("FT")->AsFloat>(FTmax-DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>(FTmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("FT")->AsFloat<(FTmin+DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<(FTmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                  if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Spur")->AsFloat>(SRmax-DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>(SRmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Spur")->AsFloat<(SRmin+DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<(SRmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                     kl=true;
                               }
                       }
                     }
                     if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                              if (DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat>0){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-Fmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                              if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))>0){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-Fmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                               kl=true;
                                             }
                                 }
-                               if (DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat>0){
-                                  if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat)){
+                               if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real"))>0){
+                                  if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")))){
                                               kl=true;
                                             }
                                }
 
                    }
                if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                       if (DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat>0){
-                              if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+Fminmin*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                       if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))>0){
+                              if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+Fminmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                     kl=true;
                               }
                            }
-                        if (DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat>0){
-                              if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat)){
+                        if (PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real"))>0){
+                              if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")))){
                                     kl=true;
                               }
                            }
@@ -1305,192 +1305,192 @@ WD=WindowsDirectory;
                       }
 
                    if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("R1R2")->AsFloat>(RRmax-RRmax*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))>(RRmax-RRmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("R1R2")->AsFloat<(RRmin+RRmin*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))<(RRmin+RRmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Rmax")->AsFloat>(Rmaxmax-Rmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))>(Rmaxmax-Rmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Rmax")->AsFloat<(Rmaxmin+Rmaxmin*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))<(Rmaxmin+Rmaxmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                     kl=true;
                               }
                       }
                  if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Mono")->AsFloat>Mmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))>Mmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Mono")->AsFloat<Mmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))<Mmin){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("ShMax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Shum")->AsFloat>ShMax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))>ShMax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("ShMin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Shum")->AsFloat<ShMin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))<ShMin){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("RR1max")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat>RR1max){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat>RR1max){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>RR1max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))>RR1max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR1min")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat<RR1min){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat<RR1min){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<RR1min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))<RR1min){
                                               kl=true;
                                             }
                    }
                   if (DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RcRb")->AsFloat>Rc_Rbmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"))>Rc_Rbmax){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("Tminmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat<Tminmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))<Tminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tminmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat>Tminmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))>Tminmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat<Tmaxmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))<Tmaxmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat>Tmaxmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))>Tmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<(Fptpmin+Fptpmin*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<(Fptpmin+Fptpmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>(Fptpmax-Fptpmax*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>(Fptpmax-Fptpmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<(Fptp2min+Fptp2min*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<(Fptp2min+Fptp2min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>(Fptp2max-Fptp2max*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>(Fptp2max-Fptp2max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat<C0_C1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))<C0_C1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat>C0_C1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))>C0_C1max){
                                     kl=true;
                               }
                       }
                       if (DataModule2->SqlSpec->FieldByName("old1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Old1")->AsFloat<old1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old1"))<old1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("old1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Old1")->AsFloat>old1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old1"))>old1max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat>RR2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>RR2max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat<RR2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))<RR2min){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR3max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR3max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR3max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR3min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat<RR3min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))<RR3min){
                                     kl=true;
                               }
                       }
 
                          if (DataModule2->SqlSpec->FieldByName("RR4max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR4")->AsFloat>RR4max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>RR4max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR4min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR4")->AsFloat<RR4min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))<RR4min){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR5max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR5max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR5max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR5min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR5")->AsFloat<RR5min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))<RR5min){
                                     kl=true;
                               }
                       }
                       if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat<Ft1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))<Ft1min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat>Ft1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))>Ft1max){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat<Ft2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))<Ft2min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat>Ft2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))>Ft2max){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("C1_2C0min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C1_2C0")->AsFloat<C1_2C0min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"))<C1_2C0min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C1_2C0max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C1_2C0")->AsFloat>C1_2C0max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"))>C1_2C0max){
                                     kl=true;
                               }
                       }
@@ -1499,290 +1499,290 @@ WD=WindowsDirectory;
            else {
                      if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no" & DataModule2->SqlSpec->FieldByName("Ft")->AsString=="True"){
 
-                                                  if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax){
                                                       kl=true;
                                                   }
 
                                              }
                 if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no" & DataModule2->SqlSpec->FieldByName("Ft")->AsString=="True"){
-                                 if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin){
                                        kl=true;
                                   }
                    }
              if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat>Rmax){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmax){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat<Rmin){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmin){
                                     kl=true;
                               }
                   }
                if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat>Smax){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smax){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat<Smin){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smin){
                                     kl=true;
                               }
                   }
 
 
               if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<Qmin){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmin){
                                kl=true;
                               }
                 }
                if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat>Qmax){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmax){
                                kl=true;
                               }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                            if(DataModule2->psiData->FieldByName("C0")->AsFloat>C0max){
+                            if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0max){
                                 kl=true;
                                }
                    }
 
                   if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                                      if(DataModule2->psiData->FieldByName("C0")->AsFloat<C0min){
+                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0min){
                                              kl=true;
                                          }
                      }
                 if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Cq")->AsFloat>Cqmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>Cqmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Cq")->AsFloat<Cqmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<Cqmin){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("FT")->AsFloat>FTmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>FTmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("FT")->AsFloat<FTmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<FTmin){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                  if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Spur")->AsFloat>SRmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>SRmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Spur")->AsFloat<SRmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<SRmin){
                                     kl=true;
                               }
                       }
                   }
                     if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>Fmaxmax){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>Fmaxmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                              if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<Fminmin){
+                              if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<Fminmin){
                                     kl=true;
                               }
                       }
 
                    if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("R1R2")->AsFloat>RRmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))>RRmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("R1R2")->AsFloat<RRmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))<RRmin){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Rmax")->AsFloat>Rmaxmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))>Rmaxmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Rmax")->AsFloat<Rmaxmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))<Rmaxmin){
                                     kl=true;
                               }
                       }
                  if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Mono")->AsFloat>Mmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))>Mmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Mono")->AsFloat<Mmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))<Mmin){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("ShMax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Shum")->AsFloat>ShMax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))>ShMax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("ShMin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Shum")->AsFloat<ShMin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))<ShMin){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("RR1max")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat>RR1max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))>RR1max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR1min")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat<RR1min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))<RR1min){
                                               kl=true;
                                             }
                    }
                   if (DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RcRb")->AsFloat>Rc_Rbmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"))>Rc_Rbmax){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("Tminmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat<Tminmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))<Tminmin){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tminmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat>Tminmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))>Tminmax){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat<Tmaxmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))<Tmaxmin){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat>Tmaxmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))>Tmaxmax){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<Fptpmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<Fptpmin){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>Fptpmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>Fptpmax){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<Fptp2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<Fptp2min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>Fptp2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>Fptp2max){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat<C0_C1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))<C0_C1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat>C0_C1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))>C0_C1max){
                                     kl=true;
                               }
                       }
                       if (DataModule2->SqlSpec->FieldByName("old1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Old1")->AsFloat<old1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old1"))<old1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("old1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Old1")->AsFloat>old1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old1"))>old1max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat>RR2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>RR2max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat<RR2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))<RR2min){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR3max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR3max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR3max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR3min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat<RR3min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))<RR3min){
                                     kl=true;
                               }
                       }
 
                            if (DataModule2->SqlSpec->FieldByName("RR4max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR4")->AsFloat>RR4max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>RR4max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR4min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR4")->AsFloat<RR4min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))<RR4min){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR5max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR5max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR5max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR5min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR5")->AsFloat<RR5min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))<RR5min){
                                     kl=true;
                               }
                       }
                         if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat<Ft1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))<Ft1min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat>Ft1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))>Ft1max){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat<Ft2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))<Ft2min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat>Ft2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))>Ft2max){
                                     kl=true;
                               }
                       }
                       if (DataModule2->SqlSpec->FieldByName("C1_2C0min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C1_2C0")->AsFloat<C1_2C0min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"))<C1_2C0min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C1_2C0max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C1_2C0")->AsFloat>C1_2C0max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"))>C1_2C0max){
                                     kl=true;
                               }
                       }
@@ -1809,72 +1809,72 @@ WD=WindowsDirectory;
                       DataModule2->Protokol_Archive->FieldByName("ProtokolType_ID")->AsString="1";
                      DataModule2->Protokol_Archive->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Archive->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
-                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C1_2C0")->AsFloat=DataModule2->psiData->FieldByName("C1_2C0")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Protokol_Archive->FieldByName("C1_2C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                       if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ftgk")->AsFloat=DataModule2->psiData->FieldByName("Ftgk")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Rtgk")->AsFloat=DataModule2->psiData->FieldByName("Rtgk")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Ftgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"));
+                     DataModule2->Protokol_Archive->FieldByName("Rtgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
                      DataModule2->Protokol_Archive->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
+                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
+                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
+                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
+                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Protokol_Archive->Post();
 
 
@@ -1882,69 +1882,69 @@ WD=WindowsDirectory;
 
                      DataModule2->Lianoz->Append();
                      DataModule2->Lianoz->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
-                     DataModule2->Lianoz->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Lianoz->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Lianoz->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Lianoz->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
                      DataModule2->Lianoz->FieldByName("PMI")->AsString=DataModule2->psiData->FieldByName("PMI")->AsString;
-                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                       if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Lianoz->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=DataModule2->psiData->FieldByName("Ftgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=DataModule2->psiData->FieldByName("Rtgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C1_2C0")->AsFloat=DataModule2->psiData->FieldByName("C1_2C0")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"));
+                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"));
+                     DataModule2->Lianoz->FieldByName("C1_2C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C1_2C0"));
+                     DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
                      DataModule2->Lianoz->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Lianoz->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Lianoz->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Lianoz->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                      DataModule2->Lianoz->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Lianoz->Post();
                     }
              DataModule2->psiData->Next();
@@ -2206,52 +2206,52 @@ DataModule1->psi_stat_1->Post();
        for (int i=0;i<DataModule2->psiData->RecordCount;i++){
                 kl=false;
 
-              if (DataModule2->psiData->FieldByName("F")->AsFloat*DataModule2->psiData->FieldByName("R")->AsFloat*DataModule2->psiData->FieldByName("C0")->AsFloat>0)
+              if (PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))*PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))*PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>0)
                          {
                             if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
-                                           if(DataModule2->psiData->FieldByName("F")->AsFloat>(Fmax-DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat) & DataModule2->psiData->FieldByName("F")->AsFloat<Fmax){
+                                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>(Fmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmax){
                                                     kl=true;
                                           }
                              }
 
                            if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                           if(DataModule2->psiData->FieldByName("F")->AsFloat<(Fmin+DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat) & DataModule2->psiData->FieldByName("F")->AsFloat>Fmin ){
+                                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<(Fmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmin ){
                                                  kl=true;
                                            }
                              }
 
 
                           if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                                         if(DataModule2->psiData->FieldByName("R")->AsFloat>(Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)) & DataModule2->psiData->FieldByName("R")->AsFloat<Rmax){
+                                         if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>(Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmax){
                                                 kl=true;
                                               }
                            }
                             if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                                         if(DataModule2->psiData->FieldByName("R")->AsFloat>(Rmin-Rmin*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)) & DataModule2->psiData->FieldByName("R")->AsFloat>Rmin){
+                                         if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>(Rmin-Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmin){
                                                 kl=true;
                                               }
                             }
 
                            if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<(Qmin+Qmin*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)) &DataModule2->psiData->FieldByName("Q")->AsFloat>Qmin){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<(Qmin+Qmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)) &PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmin){
                                              kl=true;
                                           }
                               }
 
                              if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<(Qmax-Qmax*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)) &DataModule2->psiData->FieldByName("Q")->AsFloat<Qmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<(Qmax-Qmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)) &PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmax){
                                              kl=true;
                                           }
                                }
 
 
                               if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                                                if(DataModule2->psiData->FieldByName("C0")->AsFloat>(C0max-C0max*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)) & DataModule2->psiData->FieldByName("C0")->AsFloat<C0max){
+                                                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>(C0max-C0max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0max){
                                                       kl=true;
                                                  }
                                   }
                                 if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                                                if(DataModule2->psiData->FieldByName("C0")->AsFloat<(C0min+C0min*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)) & DataModule2->psiData->FieldByName("C0")->AsFloat>C0min){
+                                                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<(C0min+C0min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0min){
                                                       kl=true;
                                                  }
                                   }
@@ -2261,82 +2261,82 @@ DataModule1->psi_stat_1->Post();
 
 
                                if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("Cq")->AsFloat>(Cqmax-Cqmax*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100)) & DataModule2->psiData->FieldByName("Cq")->AsFloat<Cqmax){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>(Cqmax-Cqmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<Cqmax){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("Cq")->AsFloat<(Cqmin+Cqmin*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100)) & DataModule2->psiData->FieldByName("Cq")->AsFloat>Cqmin){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<(Cqmin+Cqmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>Cqmin){
                                                             kl=true;
                                                      }
                                  }
 
                                  if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("FT")->AsFloat>(FTmax-DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat) & DataModule2->psiData->FieldByName("FT")->AsFloat<FTmax){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>(FTmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<FTmax){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("FT")->AsFloat<(FTmin+DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat) & DataModule2->psiData->FieldByName("FT")->AsFloat>FTmin){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<(FTmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>FTmin){
                                                             kl=true;
                                                      }
                                  }
                                    if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                                    if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("Spur")->AsFloat>(SRmax-DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat) & DataModule2->psiData->FieldByName("Spur")->AsFloat<SRmax){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>(SRmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<SRmax){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("Spur")->AsFloat<(SRmin+DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat) & DataModule2->psiData->FieldByName("Spur")->AsFloat>SRmin){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<(SRmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>SRmin){
                                                             kl=true;
                                                      }
                                  }
                                 }
                                     if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat>(Fmaxmax-Fmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100)) & DataModule2->psiData->FieldByName("Fmaxm")->AsFloat<Fmaxmax){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"))>(Fmaxmax-Fmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"))<Fmaxmax){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat<(Fminmin+Fminmin*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100)) & DataModule2->psiData->FieldByName("Fmaxm")->AsFloat>Fminmin){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"))<(Fminmin+Fminmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"))>Fminmin){
                                                             kl=true;
                                                      }
                                  }
                                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>(Fptpmax-Fptpmax*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100)) & DataModule2->psiData->FieldByName("Fptp")->AsFloat<Fptpmax){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>(Fptpmax-Fptpmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<Fptpmax){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<(Fptpmin+Fptpmin*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100)) & DataModule2->psiData->FieldByName("Fptp")->AsFloat>Fptpmin){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<(Fptpmin+Fptpmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>Fptpmin){
                                                             kl=true;
                                                      }
                                  }
                                   if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>(Fptp2max-Fptp2max*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100)) & DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<Fptp2max){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>(Fptp2max-Fptp2max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<Fptp2max){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<(Fptp2min-Fptp2min*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100)) & DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>Fptp2min){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<(Fptp2min-Fptp2min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100)) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>Fptp2min){
                                                             kl=true;
                                                      }
                                  }
                                   if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                                               if(DataModule2->psiData->FieldByName("Slope")->AsFloat>(Smax-DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat) & DataModule2->psiData->FieldByName("Slope")->AsFloat<Smax){
+                                               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>(Smax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smax){
                                                    kl=true;
                                                    }
                                 }
 
                               if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                                                      if(DataModule2->psiData->FieldByName("Slope")->AsFloat<(Smin+DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat) & DataModule2->psiData->FieldByName("Slope")->AsFloat>Smin){
+                                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<(Smin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))) & PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smin){
                                                             kl=true;
                                                      }
                                  }
@@ -2345,42 +2345,42 @@ DataModule1->psi_stat_1->Post();
 
 
              if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
-                   if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax){
+                   if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax){
                      kl=false;
                    }
                  }
             if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-               if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin){
+               if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("R")->AsFloat>Rmax){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmax){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("R")->AsFloat<Rmin){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmin){
                  kl=false;
                 }
                 }
                   if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Rmax")->AsFloat>Rmaxmax){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))>Rmaxmax){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Rmax")->AsFloat<Rmaxmin){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))<Rmaxmin){
                  kl=false;
                 }
                 }
                   if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Mono")->AsFloat>Mmax){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))>Mmax){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Mono")->AsFloat<Mmin){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))<Mmin){
                  kl=false;
                 }
                 }
@@ -2388,196 +2388,196 @@ DataModule1->psi_stat_1->Post();
 
 
                 if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Q")->AsFloat>Qmax){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmax){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Q")->AsFloat<Qmin){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmin){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("C0")->AsFloat>C0max){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0max){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("C0")->AsFloat<C0min){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0min){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Cq")->AsFloat>Cqmax){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>Cqmax){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                if(DataModule2->psiData->FieldByName("Cq")->AsFloat<Cqmin){
+                if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<Cqmin){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("FT")->AsFloat<FTmin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<FTmin){
                  kl=false;
                 }
                 }
                 if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("FT")->AsFloat>FTmax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>FTmax){
                  kl=false;
                 }
                 }
                   if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                  if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Spur")->AsFloat>SRmax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>SRmax){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Spur")->AsFloat<SRmin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<SRmin){
                  kl=false;
                 }
                 }
                 }
                   if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat>Fmaxmax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"))>Fmaxmax){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat<Fminmin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"))<Fminmin){
                  kl=false;
                 }
                 }
                    if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("R1R2")->AsFloat>RRmax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))>RRmax){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("R1R2")->AsFloat<RRmin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))<RRmin){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Slope")->AsFloat>Smax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smax){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Slope")->AsFloat<Smin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smin){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Tmax")->AsFloat>Tmaxmax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))>Tmaxmax){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Tmax")->AsFloat<Tmaxmin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))<Tmaxmin){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>Fptpmax){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>Fptpmax){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<Fptpmin){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<Fptpmin){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>Fptp2max){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>Fptp2max){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<Fptp2min){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<Fptp2min){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat>C0_C1max){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))>C0_C1max){
                  kl=false;
                 }
                 }
                  if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                 if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat<C0_C1min){
+                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))<C0_C1min){
                  kl=false;
                 }
                 }
 
                  if (DataModule2->SqlSpec->FieldByName("old1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Old")->AsFloat<old1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"))<old1min){
                                     kl=false;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("old1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Old")->AsFloat>old1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"))>old1max){
                                     kl=false;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat>RR2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>RR2max){
                                     kl=false;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat<RR2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))<RR2min){
                                     kl=false;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR3max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR3max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR3max){
                                     kl=false;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR3min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat<RR3min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))<RR3min){
                                     kl=false;
                               }
                       }
 
                            if (DataModule2->SqlSpec->FieldByName("RR4max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR4")->AsFloat>RR4max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>RR4max){
                                     kl=false;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR4min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR4")->AsFloat<RR4min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))<RR4min){
                                     kl=false;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR5max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR5max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR5max){
                                     kl=false;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR5min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR5")->AsFloat<RR5min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))<RR5min){
                                     kl=false;
                               }
                       }
                             if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat<Ft1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))<Ft1min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat>Ft1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))>Ft1max){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat<Ft2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))<Ft2min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat>Ft2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))>Ft2max){
                                     kl=true;
                               }
                       }
@@ -2592,69 +2592,69 @@ DataModule1->psi_stat_1->Post();
                      DataModule2->Protokol_Archive->FieldByName("ProtokolType_ID")->AsString="3";
                      DataModule2->Protokol_Archive->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Archive->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
-                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                      DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                      DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                       if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
                      DataModule2->Protokol_Archive->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
+                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
+                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
+                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
+                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Protokol_Archive->Post();
 
 
@@ -2662,39 +2662,39 @@ DataModule1->psi_stat_1->Post();
                      DataModule2->Lianoz->Append();
                      DataModule2->Lianoz->FieldByName("PMI")->AsString=DataModule2->psiData->FieldByName("PMI")->AsString;
                      DataModule2->Lianoz->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
-                     DataModule2->Lianoz->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Lianoz->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
+                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Lianoz->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Lianoz->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
                      DataModule2->Lianoz->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Lianoz->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Lianoz->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Lianoz->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
                         if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Lianoz->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
+                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                     DataModule2->Lianoz->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Lianoz->Post();
                     }
              DataModule2->psiData->Next();
@@ -2829,13 +2829,13 @@ DataModule1->psi_stat_1->Post();
                   if (DataModule2->SqlSpec->FieldByName("Ftgk")->AsString=="False"){
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax-DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin+DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                        kl=true;
                                   }
                             }
@@ -2843,13 +2843,13 @@ DataModule1->psi_stat_1->Post();
                      else {
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat>FnastrHz-FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))>FnastrHz-FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat<-FnastrHz+FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))<-FnastrHz+FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                        kl=true;
                                   }
                             }
@@ -2861,12 +2861,12 @@ DataModule1->psi_stat_1->Post();
             if (DataModule2->SqlSpec->FieldByName("R")->AsString=="True" & DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="True"){
                   if (DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="False"){
              if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
@@ -2874,12 +2874,12 @@ DataModule1->psi_stat_1->Post();
                }
                else if(DataModule2->SqlSpec->FieldByName("Rtgk")->AsString=="True") {
                     if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                   if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                   if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
@@ -2888,91 +2888,91 @@ DataModule1->psi_stat_1->Post();
                }
            }
                if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat>Smax-DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat<Smin+DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
 
 
               if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<Qmin+Qmin*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmin+Qmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat>Qmax-Qmax*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmax-Qmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                            if(DataModule2->psiData->FieldByName("C0")->AsFloat>C0max-C0max*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                            if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0max-C0max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                 kl=true;
                                }
                    }
 
                   if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                                      if(DataModule2->psiData->FieldByName("C0")->AsFloat<C0min+C0min*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0min+C0min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                              kl=true;
                                          }
                      }
                 if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Cq")->AsFloat>(Cqmax-Cqmax*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>(Cqmax-Cqmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Cq")->AsFloat<(Cqmin+Cqmin*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<(Cqmin+Cqmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("FT")->AsFloat>(FTmax-DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>(FTmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("FT")->AsFloat<(FTmin+DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<(FTmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                  if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Spur")->AsFloat>(SRmax-DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>(SRmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Spur")->AsFloat<(SRmin+DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<(SRmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                     kl=true;
                               }
                       }
                   }
                     if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                          if(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat>0){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-Fmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                          if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))>0){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-Fmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                               kl=true;
                                             }
                              }
-                          if(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat>0){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat)){
+                          if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real"))>0){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")))){
                                               kl=true;
                                             }
                              }
                    }
                if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                             if(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat>0){
-                                 if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+Fminmin*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                             if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))>0){
+                                 if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+Fminmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                     kl=true;
                                  }
                               }
-                              if(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat>0){
-                                 if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real"))>0){
+                                 if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")))){
                                     kl=true;
                                  }
                               }
@@ -2980,183 +2980,183 @@ DataModule1->psi_stat_1->Post();
                       }
 
                    if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("R1R2")->AsFloat>(RRmax-RRmax*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))>(RRmax-RRmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("R1R2")->AsFloat<(RRmin+RRmin*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))<(RRmin+RRmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Rmax")->AsFloat>(Rmaxmax-Rmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))>(Rmaxmax-Rmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Rmax")->AsFloat<(Rmaxmin+Rmaxmin*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))<(Rmaxmin+Rmaxmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                     kl=true;
                               }
                       }
                  if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Mono")->AsFloat>Mmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))>Mmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Mono")->AsFloat<Mmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))<Mmin){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("ShMax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Shum")->AsFloat>ShMax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))>ShMax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("ShMin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Shum")->AsFloat<ShMin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))<ShMin){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("RR1max")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat>RR1max){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat>RR1max){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>RR1max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))>RR1max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR1min")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat<RR1min){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat<RR1min){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<RR1min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))<RR1min){
                                               kl=true;
                                             }
                    }
                   if (DataModule2->SqlSpec->FieldByName("RR2max")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR2")->AsFloat>RR2max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>RR2max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR2min")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR2")->AsFloat<RR2min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))<RR2min){
                                               kl=true;
                                             }
                    }
                     if (DataModule2->SqlSpec->FieldByName("RR3max")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR3max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR3max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR3min")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR3")->AsFloat<RR3min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))<RR3min){
                                               kl=true;
                                             }
                    }
                     if (DataModule2->SqlSpec->FieldByName("RR4max")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>RR4max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>RR4max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR4min")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat<RR4min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))<RR4min){
                                               kl=true;
                                             }
                    }
                       if (DataModule2->SqlSpec->FieldByName("RR5max")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR5")->AsFloat>RR5max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))>RR5max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR5min")->AsString!="no"){
 
-                                          if(DataModule2->psiData->FieldByName("RR5")->AsFloat<RR5min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))<RR5min){
                                               kl=true;
                                             }
                    }
                   if (DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RcRb")->AsFloat>Rc_Rbmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"))>Rc_Rbmax){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("Tminmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat<Tminmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))<Tminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tminmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat>Tminmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))>Tminmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat<Tmaxmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))<Tmaxmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat>Tmaxmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))>Tmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<(Fptpmin+Fptpmin*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<(Fptpmin+Fptpmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>(Fptpmax-Fptpmax*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>(Fptpmax-Fptpmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                       if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<(Fptp2min+Fptp2min*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<(Fptp2min+Fptp2min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>(Fptp2max-Fptp2max*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>(Fptp2max-Fptp2max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat<C0_C1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))<C0_C1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat>C0_C1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))>C0_C1max){
                                     kl=true;
                               }
                       }
                             if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat<Ft1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))<Ft1min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat>Ft1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))>Ft1max){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat<Ft2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))<Ft2min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat>Ft2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))>Ft2max){
                                     kl=true;
                               }
                       }
@@ -3180,69 +3180,69 @@ DataModule1->psi_stat_1->Post();
                      DataModule2->Protokol_Archive->FieldByName("ProtokolType_ID")->AsString="5";
                      DataModule2->Protokol_Archive->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Archive->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
-                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                       if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
                      DataModule2->Protokol_Archive->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
+                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
+                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
+                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
+                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Protokol_Archive->Post();
 
                      DataModule2->Lianoz->Append();
@@ -3252,64 +3252,64 @@ DataModule1->psi_stat_1->Post();
                      }
                      DataModule2->Lianoz->FieldByName("PMI")->AsString=DataModule2->psiData->FieldByName("PMI")->AsString;
                      DataModule2->Lianoz->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
-                     DataModule2->Lianoz->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=DataModule2->psiData->FieldByName("Rtgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=DataModule2->psiData->FieldByName("Ftgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"));
+                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"));
+                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Lianoz->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                      DataModule2->Lianoz->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                      DataModule2->Lianoz->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                         if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Lianoz->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
+                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
                      DataModule2->Lianoz->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Lianoz->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Lianoz->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Lianoz->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
                      DataModule2->Lianoz->FieldByName("Date")->AsString=DataModule2->psiData->FieldByName("MakeDate")->AsString;
                      DataModule2->Lianoz->FieldByName("Date1")->AsString=DataModule2->psiData->FieldByName("MakeDate1")->AsString;
                      DataModule2->Lianoz->Post();
@@ -3377,13 +3377,13 @@ DataModule1->psi_stat_1->Post();
                   if (DataModule2->SqlSpec->FieldByName("Ftgk")->AsString=="False"){
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax-DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin+DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                        kl=true;
                                   }
                             }
@@ -3391,13 +3391,13 @@ DataModule1->psi_stat_1->Post();
                      else {
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat>FnastrHz-FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))>FnastrHz-FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat<-FnastrHz+FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))<-FnastrHz+FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                        kl=true;
                                   }
                             }
@@ -3409,12 +3409,12 @@ DataModule1->psi_stat_1->Post();
               if (DataModule2->SqlSpec->FieldByName("R")->AsString=="True" & DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="True"){
                   if (DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="False"){
              if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
@@ -3422,12 +3422,12 @@ DataModule1->psi_stat_1->Post();
                }
                else if (DataModule2->SqlSpec->FieldByName("Rtgk")->AsString=="True"){
                     if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                   if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                   if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
@@ -3436,243 +3436,243 @@ DataModule1->psi_stat_1->Post();
                }
            }
                if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat>Smax-DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat<Smin+DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
 
 
               if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<Qmin+Qmin*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmin+Qmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat>Qmax-Qmax*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmax-Qmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                            if(DataModule2->psiData->FieldByName("C0")->AsFloat>C0max-C0max*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                            if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0max-C0max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                 kl=true;
                                }
                    }
 
                   if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                                      if(DataModule2->psiData->FieldByName("C0")->AsFloat<C0min+C0min*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0min+C0min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                              kl=true;
                                          }
                      }
                 if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Cq")->AsFloat>(Cqmax-Cqmax*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>(Cqmax-Cqmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Cq")->AsFloat<(Cqmin+Cqmin*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<(Cqmin+Cqmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("FT")->AsFloat>(FTmax-DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>(FTmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("FT")->AsFloat<(FTmin+DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<(FTmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                     kl=true;
                               }
                       }
                  if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                  if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Spur")->AsFloat>(SRmax-DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>(SRmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Spur")->AsFloat<(SRmin+DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<(SRmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                     kl=true;
                               }
                       }
                    }
                     if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                       if(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat>0){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-Fmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                       if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))>0){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-Fmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                               kl=true;
                                             }
                                          }
-                        if(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat>0){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat)){
+                        if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real"))>0){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")))){
                                               kl=true;
                                             }
                                          }
 
                    }
                if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                           if(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat>0){
-                              if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+Fminmin*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                           if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))>0){
+                              if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+Fminmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                     kl=true;
                               }
                             }
-                           if(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat>0){
-                              if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+DataModule2->SqlSpec->FieldByName("DopuskFi_Real")->AsFloat)){
+                           if(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real"))>0){
+                              if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi_Real")))){
                                     kl=true;
                               }
                             }
                       }
 
                    if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("R1R2")->AsFloat>(RRmax-RRmax*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))>(RRmax-RRmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("R1R2")->AsFloat<(RRmin+RRmin*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))<(RRmin+RRmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Rmax")->AsFloat>(Rmaxmax-Rmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))>(Rmaxmax-Rmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Rmax")->AsFloat<(Rmaxmin+Rmaxmin*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))<(Rmaxmin+Rmaxmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                     kl=true;
                               }
                       }
                  if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Mono")->AsFloat>Mmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))>Mmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Mono")->AsFloat<Mmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))<Mmin){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("ShMax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Shum")->AsFloat>ShMax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))>ShMax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("ShMin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Shum")->AsFloat<ShMin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))<ShMin){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("RR1max")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat>RR1max){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat>RR1max){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>RR1max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))>RR1max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR1min")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat<RR1min){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat<RR1min){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<RR1min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))<RR1min){
                                               kl=true;
                                             }
                    }
                   if (DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RcRb")->AsFloat>Rc_Rbmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"))>Rc_Rbmax){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("Tminmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat<Tminmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))<Tminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tminmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat>Tminmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))>Tminmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat<Tmaxmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))<Tmaxmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat>Tmaxmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))>Tmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<(Fptpmin+Fptpmin*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<(Fptpmin+Fptpmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>(Fptpmax-Fptpmax*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>(Fptpmax-Fptpmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                         if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<(Fptp2min+Fptp2min*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<(Fptp2min+Fptp2min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>(Fptp2max-Fptp2max*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>(Fptp2max-Fptp2max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat<C0_C1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))<C0_C1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat>C0_C1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))>C0_C1max){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("RR2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat>RR2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>RR2max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR2")->AsFloat<RR2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))<RR2min){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("RR3max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat>RR3max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))>RR3max){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("RR3min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RR3")->AsFloat<RR3min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))<RR3min){
                                     kl=true;
                               }
                       }
                             if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat<Ft1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))<Ft1min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat>Ft1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))>Ft1max){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat<Ft2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))<Ft2min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat>Ft2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))>Ft2max){
                                     kl=true;
                               }
                       }
@@ -3697,69 +3697,69 @@ DataModule1->psi_stat_1->Post();
                      DataModule2->Protokol_Archive->FieldByName("ProtokolType_ID")->AsString="6";
                      DataModule2->Protokol_Archive->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Archive->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
-                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
+                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
                       if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
                      DataModule2->Protokol_Archive->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
+                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
+                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
+                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
+                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Protokol_Archive->Post();
 
                      DataModule2->Lianoz->Append();
@@ -3769,67 +3769,67 @@ DataModule1->psi_stat_1->Post();
                      }
                      DataModule2->Lianoz->FieldByName("PMI")->AsString=DataModule2->psiData->FieldByName("PMI")->AsString;
                      DataModule2->Lianoz->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
-                     DataModule2->Lianoz->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=DataModule2->psiData->FieldByName("Rtgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=DataModule2->psiData->FieldByName("Ftgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"));
+                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"));
+                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Lianoz->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                         if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Lianoz->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Lianoz->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Lianoz->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
-                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
+                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
                      DataModule2->Lianoz->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Lianoz->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Lianoz->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Lianoz->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
 
                     if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
                      DataModule2->Lianoz->FieldByName("Date")->AsString=DataModule2->psiData->FieldByName("MakeDate")->AsString;
                      DataModule2->Lianoz->FieldByName("Date1")->AsString=DataModule2->psiData->FieldByName("MakeDate1")->AsString;
                      DataModule2->Lianoz->Post();
@@ -3897,13 +3897,13 @@ DataModule1->psi_stat_1->Post();
                   if (DataModule2->SqlSpec->FieldByName("Ftgk")->AsString=="False"){
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("F")->AsFloat>Fmax-DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))>Fmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("F")->AsFloat<Fmin+DataModule2->SqlSpec->FieldByName("DopuskF")->AsFloat){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"))<Fmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskF"))){
                                        kl=true;
                                   }
                             }
@@ -3911,13 +3911,13 @@ DataModule1->psi_stat_1->Post();
                      else {
                            if (DataModule2->SqlSpec->FieldByName("Fmax")->AsString!="no"){
 
-                                                  if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat>FnastrHz-FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                                  if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))>FnastrHz-FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                                       kl=true;
                                                   }
 
                                              }
                           if (DataModule2->SqlSpec->FieldByName("Fmin")->AsString!="no"){
-                                 if(DataModule2->psiData->FieldByName("Ftgk")->AsFloat<-FnastrHz+FnastrHz*DataModule2->SqlSpec->FieldByName("DopuskFtgk")->AsFloat/100){
+                                 if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"))<-FnastrHz+FnastrHz*PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFtgk"))/100){
                                        kl=true;
                                   }
                             }
@@ -3929,12 +3929,12 @@ DataModule1->psi_stat_1->Post();
         if (DataModule2->SqlSpec->FieldByName("R")->AsString=="True" & DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="True"){
                   if (DataModule2->SqlSpec->FieldByName("Rtgk")->AsString!="False"){
              if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("R")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskR")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskR"))/100)){
                                     kl=true;
                               }
                   }
@@ -3942,12 +3942,12 @@ DataModule1->psi_stat_1->Post();
                }
                else if (DataModule2->SqlSpec->FieldByName("Rtgk")->AsString=="True"){
                     if (DataModule2->SqlSpec->FieldByName("Rmax")->AsString!="no"){
-                   if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat>Rmax-Rmax*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                   if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))>Rmax-Rmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Rmin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Rtgk")->AsFloat<Rmin+Rmin*(DataModule2->SqlSpec->FieldByName("DopuskRtgk")->AsFloat/100)){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"))<Rmin+Rmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRtgk"))/100)){
                                     kl=true;
                               }
                   }
@@ -3956,208 +3956,208 @@ DataModule1->psi_stat_1->Post();
                }
            }
                if (DataModule2->SqlSpec->FieldByName("Smax")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat>Smax-DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))>Smax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
                 if (DataModule2->SqlSpec->FieldByName("Smin")->AsString!="no"){
-                           if(DataModule2->psiData->FieldByName("Slope")->AsFloat<Smin+DataModule2->SqlSpec->FieldByName("DopuskSlope")->AsFloat){
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"))<Smin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSlope"))){
                                     kl=true;
                               }
                   }
 
 
               if (DataModule2->SqlSpec->FieldByName("Qmin")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat<Qmin+Qmin*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))<Qmin+Qmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                if (DataModule2->SqlSpec->FieldByName("Qmax")->AsString!="no"){
-                          if(DataModule2->psiData->FieldByName("Q")->AsFloat>Qmax-Qmax*(DataModule2->SqlSpec->FieldByName("DopuskQ")->AsFloat/100)){
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"))>Qmax-Qmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskQ"))/100)){
                                kl=true;
                               }
                 }
                 if (DataModule2->SqlSpec->FieldByName("C0max")->AsString!="no"){
-                            if(DataModule2->psiData->FieldByName("C0")->AsFloat>C0max-C0max*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                            if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))>C0max-C0max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                 kl=true;
                                }
                    }
 
                   if (DataModule2->SqlSpec->FieldByName("C0min")->AsString!="no"){
-                                      if(DataModule2->psiData->FieldByName("C0")->AsFloat<C0min+C0min*(DataModule2->SqlSpec->FieldByName("DopuskC0")->AsFloat/100)){
+                                      if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"))<C0min+C0min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskC0"))/100)){
                                              kl=true;
                                          }
                      }
                 if (DataModule2->SqlSpec->FieldByName("Cqmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Cq")->AsFloat>(Cqmax-Cqmax*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))>(Cqmax-Cqmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Cqmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Cq")->AsFloat<(Cqmin+Cqmin*(DataModule2->SqlSpec->FieldByName("DopuskCq")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"))<(Cqmin+Cqmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskCq"))/100))){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("FTmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("FT")->AsFloat>(FTmax-DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))>(FTmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("FTmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("FT")->AsFloat<(FTmin+DataModule2->SqlSpec->FieldByName("DopuskFT")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"))<(FTmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFT")))){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("Rsp1")->AsString=="True"){
                  if (DataModule2->SqlSpec->FieldByName("Rsp1max")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Spur")->AsFloat>(SRmax-DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))>(SRmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rsp1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Spur")->AsFloat<(SRmin+DataModule2->SqlSpec->FieldByName("DopuskSR")->AsFloat)){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"))<(SRmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskSR")))){
                                     kl=true;
                               }
                       }
                    }
                     if (DataModule2->SqlSpec->FieldByName("Fmaxmax")->AsString!="no"){
-                                          if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)>(Fmaxmax-Fmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                                          if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))>(Fmaxmax-Fmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Fminmin")->AsString!="no"){
-                              if(fabs(DataModule2->psiData->FieldByName("Fmaxm")->AsFloat)<(Fminmin+Fminmin*(DataModule2->SqlSpec->FieldByName("DopuskFi")->AsFloat/100))){
+                              if(fabs(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm")))<(Fminmin+Fminmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFi"))/100))){
                                     kl=true;
                               }
                       }
 
                    if (DataModule2->SqlSpec->FieldByName("RRmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("R1R2")->AsFloat>(RRmax-RRmax*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))>(RRmax-RRmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("RRmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("R1R2")->AsFloat<(RRmin+RRmin*(DataModule2->SqlSpec->FieldByName("DopuskRR")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"))<(RRmin+RRmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRR"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Rmaxmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Rmax")->AsFloat>(Rmaxmax-Rmaxmax*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))>(Rmaxmax-Rmaxmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Rmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Rmax")->AsFloat<(Rmaxmin+Rmaxmin*(DataModule2->SqlSpec->FieldByName("DopuskRmax")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))<(Rmaxmin+Rmaxmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskRmax"))/100))){
                                     kl=true;
                               }
                       }
                  if (DataModule2->SqlSpec->FieldByName("Mmax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Mono")->AsFloat>Mmax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))>Mmax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("Mmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Mono")->AsFloat<Mmin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"))<Mmin){
                                     kl=true;
                               }
                       }
 
                  if (DataModule2->SqlSpec->FieldByName("ShMax")->AsString!="no"){
-                                          if(DataModule2->psiData->FieldByName("Shum")->AsFloat>ShMax){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))>ShMax){
                                               kl=true;
                                             }
                    }
                if (DataModule2->SqlSpec->FieldByName("ShMin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Shum")->AsFloat<ShMin){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"))<ShMin){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("RR1max")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat>RR1max){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat>RR1max){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))>RR1max){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))>RR1max){
 
                                               kl=true;
                                             }
                    }
                 if (DataModule2->SqlSpec->FieldByName("RR1min")->AsString!="no"){
-                                          //if(DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat<RR1min){
-                                          if(DataModule2->psiData->FieldByName("RR1")->AsFloat<RR1min){
+                                          //if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"))<RR1min){
+                                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"))<RR1min){
                                               kl=true;
                                             }
                    }
                   if (DataModule2->SqlSpec->FieldByName("Rc_Rbmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("RcRb")->AsFloat>Rc_Rbmax){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"))>Rc_Rbmax){
                                     kl=true;
                               }
                       }
                   if (DataModule2->SqlSpec->FieldByName("Tminmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat<Tminmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))<Tminmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tminmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmin")->AsFloat>Tminmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"))>Tminmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("Tmaxmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat<Tmaxmin+DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))<Tmaxmin+PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Tmaxmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Tmax")->AsFloat>Tmaxmax-DataModule2->SqlSpec->FieldByName("DopuskT")->AsFloat){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"))>Tmaxmax-PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskT"))){
                                     kl=true;
                               }
                       }
                      if (DataModule2->SqlSpec->FieldByName("Fptpmin")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat<(Fptpmin+Fptpmin*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))<(Fptpmin+Fptpmin*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptpmax")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp")->AsFloat>(Fptpmax-Fptpmax*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"))>(Fptpmax-Fptpmax*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Fptp_2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat<(Fptp2min+Fptp2min*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))<(Fptp2min+Fptp2min*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("Fptp_2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Fptp_2")->AsFloat>(Fptp2max-Fptp2max*(DataModule2->SqlSpec->FieldByName("DopuskFptp")->AsFloat/100))){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"))>(Fptp2max-Fptp2max*(PM_SafeAsFloat(DataModule2->SqlSpec->FieldByName("DopuskFptp"))/100))){
                                     kl=true;
                               }
                       }
                     if (DataModule2->SqlSpec->FieldByName("C0_C1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat<C0_C1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))<C0_C1min){
                                     kl=true;
                               }
                       }
                    if (DataModule2->SqlSpec->FieldByName("C0_C1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("C0_C1")->AsFloat>C0_C1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"))>C0_C1max){
                                     kl=true;
                               }
                       }
                             if (DataModule2->SqlSpec->FieldByName("Ft1min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat<Ft1min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))<Ft1min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft1max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft1")->AsFloat>Ft1max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"))>Ft1max){
                                     kl=true;
                               }
                       }
                        if (DataModule2->SqlSpec->FieldByName("Ft2min")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat<Ft2min){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))<Ft2min){
                                     kl=true;
                               }
                       }
                          if (DataModule2->SqlSpec->FieldByName("Ft2max")->AsString!="no"){
-                              if(DataModule2->psiData->FieldByName("Ft2")->AsFloat>Ft2max){
+                              if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"))>Ft2max){
                                     kl=true;
                               }
                       }
@@ -4179,69 +4179,69 @@ DataModule1->psi_stat_1->Post();
                       DataModule2->Protokol_Archive->Append();
                      DataModule2->Protokol_Archive->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("File")->AsString=DataModule2->psiData->FieldByName("File")->AsString;
-                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=DataModule2->psiData->FieldByName("Measure_ID")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Protokol_Archive->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Protokol_Archive->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Protokol_Archive->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Protokol_Archive->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Protokol_Archive->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Protokol_Archive->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Protokol_Archive->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Protokol_Archive->FieldByName("Measure_ID")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Measure_ID"));
                      DataModule2->Protokol_Archive->FieldByName("Measure_Protokol_ID")->AsString=Measure_Protokol_ID;
-                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Protokol_Archive->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Protokol_Archive->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Protokol_Archive->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Protokol_Archive->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                       if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
+                     DataModule2->Protokol_Archive->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Protokol_Archive->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Protokol_Archive->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                     DataModule2->Protokol_Archive->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
+                     DataModule2->Protokol_Archive->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
                      DataModule2->Protokol_Archive->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Protokol_Archive->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
                       if (DataModule2->SqlSpec->FieldByName("RR3")->AsString=="True" & DataModule2->SqlSpec->FieldByName("RR2")->AsString=="True"){
-                           if(DataModule2->psiData->FieldByName("RR2")->AsFloat>DataModule2->psiData->FieldByName("RR3")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
+                           if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
                               }
 
                      }
                      else if(DataModule2->SqlSpec->FieldByName("RR4")->AsString=="True" || DataModule2->SqlSpec->FieldByName("RR5")->AsString=="True") {
-                          if(DataModule2->psiData->FieldByName("RR4")->AsFloat>DataModule2->psiData->FieldByName("RR5")->AsFloat){
-                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
+                          if(PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"))>PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"))){
+                                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
                                 }
                               else {
-                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
+                                   DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
                               }
 
                          }
                      else {
-                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
 
                      }
-                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=DataModule2->psiData->FieldByName("RR2")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=DataModule2->psiData->FieldByName("RR3")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=DataModule2->psiData->FieldByName("RR4")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=DataModule2->psiData->FieldByName("RR5")->AsFloat;
-                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
-                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=DataModule2->psiData->FieldByName("Old")->AsFloat;
+                      DataModule2->Protokol_Archive->FieldByName("RR2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR2"));
+                     DataModule2->Protokol_Archive->FieldByName("RR3")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR3"));
+                     DataModule2->Protokol_Archive->FieldByName("RR4")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR4"));
+                     DataModule2->Protokol_Archive->FieldByName("RR5")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR5"));
+                     DataModule2->Protokol_Archive->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
+                      DataModule2->Protokol_Archive->FieldByName("Old")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Old"));
                      DataModule2->Protokol_Archive->Post();
 
 
@@ -4252,43 +4252,43 @@ DataModule1->psi_stat_1->Post();
                      }
                      DataModule2->Lianoz->FieldByName("PMI")->AsString=DataModule2->psiData->FieldByName("PMI")->AsString;
                      DataModule2->Lianoz->FieldByName("N")->AsString=DataModule2->psiData->FieldByName("N")->AsString;
-                     DataModule2->Lianoz->FieldByName("F")->AsFloat=DataModule2->psiData->FieldByName("F")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=DataModule2->psiData->FieldByName("Ftgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=DataModule2->psiData->FieldByName("C0")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=DataModule2->psiData->FieldByName("Cq")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=DataModule2->psiData->FieldByName("Q")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=DataModule2->psiData->FieldByName("R1R2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("R")->AsFloat=DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=DataModule2->psiData->FieldByName("Rtgk")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=DataModule2->psiData->FieldByName("FT")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=DataModule2->psiData->FieldByName("Ft1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=DataModule2->psiData->FieldByName("Ft2")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=DataModule2->psiData->FieldByName("Rmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=DataModule2->psiData->FieldByName("Tmax")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=DataModule2->psiData->FieldByName("Mono")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=DataModule2->psiData->FieldByName("Spur")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=DataModule2->psiData->FieldByName("Slope")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=DataModule2->psiData->FieldByName("Shum")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("F")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("F"));
+                     DataModule2->Lianoz->FieldByName("Ftgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ftgk"));
+                     DataModule2->Lianoz->FieldByName("C0")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0"));
+                     DataModule2->Lianoz->FieldByName("Cq")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Cq"));
+                     DataModule2->Lianoz->FieldByName("Q")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Q"));
+                     DataModule2->Lianoz->FieldByName("RR")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R1R2"));
+                     DataModule2->Lianoz->FieldByName("R")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Lianoz->FieldByName("Rtgk")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rtgk"));
+                     DataModule2->Lianoz->FieldByName("FT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("FT"));
+                     DataModule2->Lianoz->FieldByName("Ft1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft1"));
+                     DataModule2->Lianoz->FieldByName("Ft2")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Ft2"));
+                     DataModule2->Lianoz->FieldByName("Rmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"));
+                     DataModule2->Lianoz->FieldByName("Tmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmax"));
+                     DataModule2->Lianoz->FieldByName("Mono")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Mono"));
+                     DataModule2->Lianoz->FieldByName("Spur")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Spur"));
+                     DataModule2->Lianoz->FieldByName("Slope")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Slope"));
+                     DataModule2->Lianoz->FieldByName("Shum")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Shum"));
                         if(DataModule2->SqlSpec->FieldByName("Fptp_2")->AsString=="True"){
-                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp_2")->AsFloat;
+                      DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp_2"));
                       }
                       else {
-                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=DataModule2->psiData->FieldByName("Fptp")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("Fptp")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fptp"));
                      }
-                     DataModule2->Lianoz->FieldByName("L")->AsFloat=DataModule2->psiData->FieldByName("L")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=DataModule2->psiData->FieldByName("RcRb")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=DataModule2->psiData->FieldByName("Tmin")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=DataModule2->psiData->FieldByName("Fmaxm")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=DataModule2->psiData->FieldByName("TurnOver")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=DataModule2->psiData->FieldByName("Fmax")->AsFloat;
-                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=DataModule2->psiData->FieldByName("Fmin")->AsFloat;
+                     DataModule2->Lianoz->FieldByName("L")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("L"));
+                     DataModule2->Lianoz->FieldByName("Rc_Rb")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RcRb"));
+                     DataModule2->Lianoz->FieldByName("Tmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Tmin"));
+                     DataModule2->Lianoz->FieldByName("Fmaxm")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmaxm"));
+                     DataModule2->Lianoz->FieldByName("IT")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("TurnOver"));
+                     DataModule2->Lianoz->FieldByName("Fmax")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmax"));
+                      DataModule2->Lianoz->FieldByName("Fmin")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Fmin"));
                      DataModule2->Lianoz->FieldByName("Spc")->AsString=DataModule2->psiData->FieldByName("Spc")->AsString;
                      DataModule2->Lianoz->FieldByName("Operator")->AsString=DataModule2->psiData->FieldByName("Operator")->AsString;
                      DataModule2->Lianoz->FieldByName("Msk")->AsString=DataModule2->psiData->FieldByName("Msk")->AsString;
                      DataModule2->Lianoz->FieldByName("intervalfg")->AsString=DataModule2->psiData->FieldByName("intervalgf")->AsString;
-                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=DataModule2->psiData->FieldByName("Rmax")->AsFloat-DataModule2->psiData->FieldByName("R")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("RR1")->AsFloat=DataModule2->psiData->FieldByName("RR1")->AsFloat;
-                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=DataModule2->psiData->FieldByName("C0_C1")->AsFloat;
+                     //DataModule2->Lianoz->FieldByName("RR1")->AsString=PM_SafeAsFloat(DataModule2->psiData->FieldByName("Rmax"))-PM_SafeAsFloat(DataModule2->psiData->FieldByName("R"));
+                     DataModule2->Lianoz->FieldByName("RR1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("RR1"));
+                     DataModule2->Lianoz->FieldByName("C0_C1")->AsFloat=PM_SafeAsFloat(DataModule2->psiData->FieldByName("C0_C1"));
                      DataModule2->Lianoz->FieldByName("Date")->AsString=DataModule2->psiData->FieldByName("MakeDate")->AsString;
                      DataModule2->Lianoz->FieldByName("Date1")->AsString=DataModule2->psiData->FieldByName("MakeDate1")->AsString;
                      DataModule2->Lianoz->Post();
@@ -4422,7 +4422,7 @@ for (int i=0;i<DataModule2->psiData->RecordCount;i++){
 
       }
 
-   edtProtokol->ItemIndex=DataModule2->psiData->FieldByName("ProtokolType_ID")->AsFloat;
+   edtProtokol->ItemIndex=PM_SafeAsFloat(DataModule2->psiData->FieldByName("ProtokolType_ID"));
   PNForm->lCount->Caption=FloatToStr(k);
   edtProtokol->Enabled=true;
   edtSpc->Enabled=true;
